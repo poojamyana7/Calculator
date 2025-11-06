@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>Calculator</title>
+  <style>
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: linear-gradient(145deg, #222831, #1c222b);
+      color: white;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin: 0;
+    }
+
+    /* ✅ Heading on TOP */
+    .title {
+      font-size: 32px;
+      font-weight: 700;
+      margin-bottom: 20px;
+      color: white;
+      text-align: center;
+    }
+
+    .calc-container {
+      background: #2b3036;
+      padding: 25px;
+      border-radius: 14px;
+      box-shadow: 0 10px 35px rgba(0, 0, 0, 0.45);
+      text-align: center;
+      width: 270px;
+    }
+
+    /* ✅ Light grey display box */
+    .text {
+      background: black;
+      color: white;
+      padding: 15px;
+      border-radius: 10px;
+      width: 100%;
+      font-size: 32px;
+      text-align: right;
+      box-sizing: border-box;
+      margin-bottom: 22px;
+      min-height: 48px;
+      border: 1px solid #b6bdc8;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .button {
+      height: 55px;
+      width: 55px;
+      border-radius: 12px;
+      border: none;
+      font-size: 22px;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .button:active {
+      transform: scale(0.92);
+    }
+
+    /* ✅ BLACK number buttons */
+    .black-btn {
+      background: #000;
+      color: #fff;
+    }
+
+    .black-btn:hover {
+      background: #262626;
+    }
+
+    /* ✅ ORANGE operator buttons */
+    .orange-btn {
+      background: #ff8c00;
+      color: white;
+    }
+
+    .orange-btn:hover {
+      background: #ffa733;
+    }
+
+    /* ✅ CLEAR = BLACK BIG BUTTON */
+    .clear-btn {
+      width: 100%;
+      border-radius: 10px;
+      background: #000;
+      color: white;
+      font-size: 18px;
+      font-weight: 600;
+      height: 45px;
+      margin-top: 14px;
+    }
+
+    .clear-btn:hover {
+      background: #262626;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ✅ Heading ABOVE calculator box -->
+  <h2 class="title">Calculator</h2>
+
+  <div class="calc-container">
+
+    <div class="text"></div>
+
+    <div class="row">
+      <button class="button black-btn" onclick="press('1')">1</button>
+      <button class="button black-btn" onclick="press('2')">2</button>
+      <button class="button black-btn" onclick="press('3')">3</button>
+      <button class="button orange-btn" onclick="press('+')">+</button>
+    </div>
+
+    <div class="row">
+      <button class="button black-btn" onclick="press('4')">4</button>
+      <button class="button black-btn" onclick="press('5')">5</button>
+      <button class="button black-btn" onclick="press('6')">6</button>
+      <button class="button orange-btn" onclick="press('-')">-</button>
+    </div>
+
+    <div class="row">
+      <button class="button black-btn" onclick="press('7')">7</button>
+      <button class="button black-btn" onclick="press('8')">8</button>
+      <button class="button black-btn" onclick="press('9')">9</button>
+      <button class="button orange-btn" onclick="press('*')">*</button>
+    </div>
+
+    <div class="row">
+      <button class="button black-btn" onclick="press('0')">0</button>
+      <button class="button black-btn" onclick="press('.')">.</button>
+      <button class="button black-btn" onclick="calculate()">=</button>
+      <button class="button orange-btn" onclick="press('/')">/</button>
+    </div>
+
+    <button class="button clear-btn" onclick="clearCalc()">Clear</button>
+
+  </div>
+
+  <script>
+    let calculation = localStorage.getItem('calculation') || '';
+    update();
+
+    function press(value) {
+      calculation += ` ${value}`;
+      localStorage.setItem('calculation', calculation);
+      update();
+    }
+
+    function calculate() {
+      try {
+        calculation = eval(calculation).toString();
+      } catch {
+        calculation = "Error";
+      }
+      localStorage.setItem('calculation', calculation);
+      update();
+    }
+
+    function clearCalc() {
+      calculation = '';
+      localStorage.removeItem('calculation');
+      update();
+    }
+
+    function update() {
+      document.querySelector('.text').innerText = calculation;
+    }
+  </script>
+
+</body>
+
+</html>
